@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Personal Bio Data</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy: #0d1b2a;
+      --gold: #b8913a;
+      --gold-light: #d4a853;
+      --cream: #f8f4ee;
+      --cream-dark: #ede8df;
+      --text: #1a1a2e;
+      --muted: #5a5a72;
+      --border: #c9b99a;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--cream);
+      font-family: 'EB Garamond', Georgia, serif;
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .page {
+      max-width: 860px;
+      margin: 40px auto;
+      background: #fff;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+      position: relative;
+    }
+
+    /* Corner ornaments */
+    .page::before, .page::after {
+      content: '';
+      position: absolute;
+      width: 60px; height: 60px;
+      border-color: var(--gold);
+      border-style: solid;
+    }
+    .page::before { top: 12px; left: 12px; border-width: 2px 0 0 2px; }
+    .page::after  { bottom: 12px; right: 12px; border-width: 0 2px 2px 0; }
+
+    /* Inner corner ornaments */
+    .inner-corners::before, .inner-corners::after {
+      content: '';
+      position: absolute;
+      width: 60px; height: 60px;
+      border-color: var(--gold);
+      border-style: solid;
+    }
+    .inner-corners::before { top: 12px; right: 12px; border-width: 2px 2px 0 0; }
+    .inner-corners::after  { bottom: 12px; left: 12px; border-width: 0 0 2px 2px; }
+
+    /* ── HEADER ── */
+    .header {
+      background: var(--navy);
+      padding: 48px 60px 36px;
+      text-align: center;
+      position: relative;
+    }
+
+    .header-top-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .header-top-line span {
+      color: var(--gold);
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+    .ornament-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      max-width: 120px;
+    }
+
+    .name {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 2px;
+      line-height: 1.15;
+    }
+
+    .designation {
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      font-size: 18px;
+      color: var(--gold-light);
+      margin-top: 8px;
+      letter-spacing: 1px;
+    }
+
+    .divider-gold {
+      width: 80px;
+      height: 2px;
+      background: var(--gold);
+      margin: 16px auto;
+    }
+
+    .contact-bar {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .contact-item {
+      color: #a0aabb;
+      font-size: 13.5px;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .contact-item .icon {
+      color: var(--gold);
+      font-size: 14px;
+    }
+
+    /* ── PHOTO STRIP ── */
+    .photo-strip {
+      background: var(--cream-dark);
+      border-top: 3px solid var(--gold);
+      border-bottom: 3px solid var(--gold);
+      padding: 24px 60px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .photo-box {
+      width: 110px;
+      height: 130px;
+      border: 2px solid var(--gold);
+      background: #ddd;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      font-style: italic;
+      padding: 8px;
+      position: relative;
+    }
+    .photo-box::before {
+      content: '◆';
+      position: absolute;
+      top: -10px; left: 50%; transform: translateX(-50%);
+      color: var(--gold);
+      font-size: 12px;
+      background: var(--cream-dark);
+      padding: 0 4px;
+    }
+
+    .objective {
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--text);
+      font-style: italic;
+    }
+    .objective strong {
+      font-style: normal;
+      font-weight: 600;
+      color: var(--navy);
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    /* ── BODY ── */
+    .body {
+      padding: 40px 60px 50px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 40px;
+    }
+
+    .full-width { grid-column: 1 / -1; }
+
+    /* ── SECTION ── */
+    .section { margin-bottom: 32px; }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title::before {
+      content: '';
+      display: inline-block;
+      width: 18px;
+      height: 2px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* ── TABLE ── */
+    .info-table { width: 100%; border-collapse: collapse; }
+    .info-table tr td {
+      padding: 6px 0;
+      font-size: 15px;
+      vertical-align: top;
+      line-height: 1.5;
+    }
+    .info-table tr td:first-child {
+      color: var(--muted);
+      width: 45%;
+      font-size: 13px;
+      letter-spacing: 0.3px;
+      padding-right: 12px;
+    }
+    .info-table tr td:last-child {
+      color: var(--text);
+      font-weight: 500;
+    }
+    .info-table tr:not(:last-child) td {
+      border-bottom: 1px dotted #ddd;
+    }
+
+    /* ── EXPERIENCE / EDU ENTRIES ── */
+    .entry { margin-bottom: 18px; }
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .entry-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .entry-date {
+      font-size: 12px;
+      color: var(--gold);
+      font-style: italic;
+      white-space: nowrap;
+      letter-spacing: 0.5px;
+    }
+    .entry-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-top: 2px;
+      font-style: italic;
+    }
+    .entry-desc {
+      font-size: 14.5px;
+      color: var(--text);
+      margin-top: 6px;
+      line-height: 1.65;
+    }
+    .entry-desc ul {
+      padding-left: 16px;
+    }
+    .entry-desc ul li {
+      margin-bottom: 3px;
+    }
+    .entry-desc ul li::marker { color: var(--gold); }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .skill-tag {
+      background: var(--cream-dark);
+      border: 1px solid var(--border);
+      padding: 5px 14px;
+      font-size: 13px;
+      color: var(--navy);
+      letter-spacing: 0.3px;
+    }
+
+    /* ── LANGUAGES ── */
+    .lang-list { display: flex; flex-direction: column; gap: 10px; }
+    .lang-item { display: flex; align-items: center; gap: 12px; }
+    .lang-name { font-size: 14px; width: 80px; color: var(--text); }
+    .lang-bar { flex: 1; height: 4px; background: var(--cream-dark); border-radius: 0; }
+    .lang-fill { height: 100%; background: var(--gold); }
+    .lang-level { font-size: 12px; color: var(--muted); font-style: italic; width: 60px; text-align: right; }
+
+    /* ── REFERENCES ── */
+    .ref-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .ref-card {
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      background: var(--cream);
+    }
+    .ref-name { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 600; color: var(--navy); }
+    .ref-pos  { font-size: 12.5px; color: var(--gold); margin-top: 2px; font-style: italic; }
+    .ref-info { font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.6; }
+
+    /* ── DECLARATION ── */
+    .declaration {
+      border-top: 1px solid var(--border);
+      margin-top: 10px;
+      padding-top: 24px;
+      font-size: 14px;
+      color: var(--muted);
+      font-style: italic;
+      line-height: 1.7;
+    }
+    .signature-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: 28px;
+    }
+    .sig-label { font-size: 13px; color: var(--muted); }
+    .sig-line  { width: 160px; border-bottom: 1px solid var(--navy); padding-bottom: 4px; font-size: 14px; color: var(--navy); font-family: 'Playfair Display', serif; }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: var(--navy);
+      padding: 14px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-text { font-size: 12px; color: #6a7a8a; letter-spacing: 1px; }
+    .footer-ornament { color: var(--gold); font-size: 18px; letter-spacing: 6px; }
+
+    @media print {
+      body { background: white; }
+      .page { box-shadow: none; margin: 0; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+<div class="page inner-corners">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-top-line">
+      <div class="ornament-line"></div>
+      <span>Curriculum Vitae</span>
+      <div class="ornament-line"></div>
+    </div>
+    <div class="name">Rajesh Kumar S.</div>
+    <div class="designation">Software Developer &amp; Web Designer</div>
+    <div class="divider-gold"></div>
+    <div class="contact-bar">
+      <span class="contact-item"><span class="icon">✉</span> rajesh.kumar@email.com</span>
+      <span class="contact-item"><span class="icon">✆</span> +91 98765 43210</span>
+      <span class="contact-item"><span class="icon">⌂</span> Coimbatore, Tamil Nadu</span>
+      <span class="contact-item"><span class="icon">⚲</span> linkedin.com/in/rajeshkumar</span>
+    </div>
+  </div>
+
+  <!-- PHOTO & OBJECTIVE -->
+  <div class="photo-strip">
+    <div class="photo-box">Paste Photo Here</div>
+    <div class="objective">
+      <strong>Career Objective</strong>
+      A dedicated and detail-oriented software developer with a passion for crafting elegant digital solutions. Seeking to contribute technical expertise and creative problem-solving skills to a progressive organization where professional growth is mutually valued.
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- LEFT COLUMN -->
+    <div>
+
+      <!-- Personal Information -->
+      <div class="section">
+        <div class="section-title">Personal Information</div>
+        <table class="info-table">
+          <tr><td>Date of Birth</td><td>15th June 1998</td></tr>
+          <tr><td>Gender</td><td>Male</td></tr>
+          <tr><td>Nationality</td><td>Indian</td></tr>
+          <tr><td>Religion</td><td>Hindu</td></tr>
+          <tr><td>Marital Status</td><td>Single</td></tr>
+          <tr><td>Father's Name</td><td>Mr. Suresh Kumar</td></tr>
+          <tr><td>Mother's Name</td><td>Mrs. Meena Kumar</td></tr>
+          <tr><td>Permanent Address</td><td>12, Anna Nagar, Coimbatore – 641001, Tamil Nadu</td></tr>
+          <tr><td>Languages Known</td><td>Tamil, English, Hindi</td></tr>
+        </table>
+      </div>
+
+      <!-- Skills -->
+      <div class="section">
+        <div class="section-title">Technical Skills</div>
+        <div class="skills-grid">
+          <span class="skill-tag">HTML5 / CSS3</span>
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">React.js</span>
+          <span class="skill-tag">Node.js</span>
+          <span class="skill-tag">MySQL</span>
+          <span class="skill-tag">MongoDB</span>
+          <span class="skill-tag">Git / GitHub</span>
+          <span class="skill-tag">Figma</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">REST APIs</span>
+        </div>
+      </div>
+
+      <!-- Language Proficiency -->
+      <div class="section">
+        <div class="section-title">Language Proficiency</div>
+        <div class="lang-list">
+          <div class="lang-item">
+            <span class="lang-name">Tamil</span>
+            <div class="lang-bar"><div class="lang-fill" style="width:100%"></div></div>
+            <span class="lang-level">Native</span>
+          </div>
+          <div class="lang-item">
+            <span class="lang-name">English</span>
+            <div class="lang-bar"><div class="lang-fill" style="width:88%"></div></div>
+            <span class="lang-level">Fluent</span>
+          </div>
+          <div class="lang-item">
+            <span class="lang-name">Hindi</span>
+            <div class="lang-bar"><div class="lang-fill" style="width:65%"></div></div>
+            <span class="lang-level">Moderate</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div>
+
+      <!-- Education -->
+      <div class="section">
+        <div class="section-title">Education</div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <div class="entry-title">B.E. Computer Science</div>
+            <div class="entry-date">2016 – 2020</div>
+          </div>
+          <div class="entry-sub">PSG College of Technology, Coimbatore</div>
+          <div class="entry-desc">CGPA: 8.4 / 10 &nbsp;·&nbsp; First Class with Distinction</div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <div class="entry-title">HSC (Class XII)</div>
+            <div class="entry-date">2015 – 2016</div>
+          </div>
+          <div class="entry-sub">Sri Ramakrishna Vidyalaya, Coimbatore</div>
+          <div class="entry-desc">Percentage: 92.5% &nbsp;·&nbsp; State Board</div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <div class="entry-title">SSLC (Class X)</div>
+            <div class="entry-date">2013 – 2014</div>
+          </div>
+          <div class="entry-sub">Sri Ramakrishna Vidyalaya, Coimbatore</div>
+          <div class="entry-desc">Percentage: 96.2% &nbsp;·&nbsp; State Board</div>
+        </div>
+      </div>
+
+      <!-- Work Experience -->
+      <div class="section">
+        <div class="section-title">Work Experience</div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <div class="entry-title">Junior Web Developer</div>
+            <div class="entry-date">Jan 2021 – Present</div>
+          </div>
+          <div class="entry-sub">TechSolutions Pvt. Ltd., Coimbatore</div>
+          <div class="entry-desc">
+            <ul>
+              <li>Developed responsive web applications using React.js and Node.js</li>
+              <li>Collaborated with UI/UX team to deliver client projects</li>
+              <li>Maintained and optimized existing codebases</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <div class="entry-title">Web Developer Intern</div>
+            <div class="entry-date">Jun – Dec 2020</div>
+          </div>
+          <div class="entry-sub">Cognizant Technology Solutions, Chennai</div>
+          <div class="entry-desc">Worked on front-end development, bug fixes, and assisted senior developers in building client-facing portals.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- FULL WIDTH — Achievements & References -->
+    <div class="full-width">
+
+      <!-- Achievements -->
+      <div class="section">
+        <div class="section-title">Achievements &amp; Certifications</div>
+        <table class="info-table">
+          <tr><td>2022</td><td>AWS Certified Cloud Practitioner – Amazon Web Services</td></tr>
+          <tr><td>2021</td><td>Best Employee of the Quarter – TechSolutions Pvt. Ltd.</td></tr>
+          <tr><td>2020</td><td>Full Stack Web Development – Coursera (Meta)</td></tr>
+          <tr><td>2019</td><td>1st Place – National Level Hackathon, Anna University</td></tr>
+          <tr><td>2018</td><td>Microsoft Technology Associate (MTA) – Database Fundamentals</td></tr>
+        </table>
+      </div>
+
+      <!-- References -->
+      <div class="section">
+        <div class="section-title">References</div>
+        <div class="ref-grid">
+          <div class="ref-card">
+            <div class="ref-name">Dr. P. Anbalagan</div>
+            <div class="ref-pos">Professor, Dept. of CSE — PSG College of Technology</div>
+            <div class="ref-info">📧 anbalagan@psgtech.edu<br>📞 +91 98400 11223</div>
+          </div>
+          <div class="ref-card">
+            <div class="ref-name">Mr. Karthik Rajan</div>
+            <div class="ref-pos">Senior Manager — TechSolutions Pvt. Ltd.</div>
+            <div class="ref-info">📧 karthik.rajan@techsol.in<br>📞 +91 99400 55678</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Declaration -->
+      <div class="declaration">
+        I hereby declare that all the information furnished above is true and correct to the best of my knowledge and belief. I shall be held responsible for any discrepancy found in the above-mentioned details.
+        <div class="signature-row">
+          <div>
+            <div class="sig-label">Place: Coimbatore</div>
+            <div class="sig-label" style="margin-top:4px">Date: _______________</div>
+          </div>
+          <div style="text-align:right">
+            <div class="sig-line">&nbsp;</div>
+            <div class="sig-label" style="margin-top:6px">(Rajesh Kumar S.)</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span class="footer-text">PERSONAL BIO DATA</span>
+    <span class="footer-ornament">◆ ◆ ◆</span>
+    <span class="footer-text">CONFIDENTIAL</span>
+  </div>
+
+</div>
+</body>
+</html>
